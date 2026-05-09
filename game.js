@@ -1,15 +1,14 @@
-
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
 class InputManager {
   constructor() {
     this.keys = {};
-    window.addEventListener('keydown', (e) =&gt; {
+    window.addEventListener('keydown', (e) => {
       this.keys[e.key.toLowerCase()] = true;
       this.keys[e.code] = true;
     });
-    window.addEventListener('keyup', (e) =&gt; {
+    window.addEventListener('keyup', (e) => {
       this.keys[e.key.toLowerCase()] = false;
       this.keys[e.code] = false;
     });
@@ -43,17 +42,17 @@ class Mech {
   }
   
   update(input, enemy) {
-    if (this.hitFlash &gt; 0) this.hitFlash--;
-    if (this.attackCooldown &gt; 0) this.attackCooldown--;
+    if (this.hitFlash > 0) this.hitFlash--;
+    if (this.attackCooldown > 0) this.attackCooldown--;
     
     this.animTimer++;
-    if (this.animTimer &gt; 8) {
+    if (this.animTimer > 8) {
       this.animTimer = 0;
       this.animFrame = (this.animFrame + 1) % 4;
     }
     
     let moving = false;
-    if (!this.isDefending &amp;&amp; this.state !== 'attack') {
+    if (!this.isDefending && this.state !== 'attack') {
       if (input.isKeyPressed(this.controls.left)) {
         this.x -= this.speed;
         this.facing = -1;
@@ -77,17 +76,17 @@ class Mech {
     this.x = Math.max(20, Math.min(canvas.width - 20 - this.width, this.x));
     this.y = Math.max(200, Math.min(canvas.height - 100 - this.height, this.y));
     
-    if (input.isKeyPressed(this.controls.attack) &amp;&amp; this.attackCooldown === 0 &amp;&amp; !this.isDefending) {
+    if (input.isKeyPressed(this.controls.attack) && this.attackCooldown === 0 && !this.isDefending) {
       this.state = 'attack';
       this.attackCooldown = 48;
-      setTimeout(() =&gt; {
+      setTimeout(() => {
         this.state = 'idle';
       }, 300);
       
       const dist = Math.abs(this.x - enemy.x);
-      if (dist &lt; this.attackRange) {
+      if (dist < this.attackRange) {
         const dx = enemy.x - this.x;
-        if ((dx &gt; 0 &amp;&amp; this.facing &gt; 0) || (dx &lt; 0 &amp;&amp; this.facing &lt; 0)) {
+        if ((dx > 0 && this.facing > 0) || (dx < 0 && this.facing < 0)) {
           const damage = Math.floor(Math.random() * 11) + 15;
           enemy.takeDamage(damage);
         }
@@ -102,9 +101,9 @@ class Mech {
       if (this.state === 'defend') this.state = 'idle';
     }
     
-    if (moving &amp;&amp; this.state === 'idle') {
+    if (moving && this.state === 'idle') {
       this.state = 'walk';
-    } else if (!moving &amp;&amp; this.state === 'walk') {
+    } else if (!moving && this.state === 'walk') {
       this.state = 'idle';
     }
   }
@@ -114,10 +113,10 @@ class Mech {
       amount = Math.floor(amount * 0.3);
     }
     this.health -= amount;
-    if (this.health &lt; 0) this.health = 0;
+    if (this.health < 0) this.health = 0;
     this.hitFlash = 10;
     this.state = 'hit';
-    setTimeout(() =&gt; {
+    setTimeout(() => {
       if (this.state === 'hit') this.state = 'idle';
     }, 200);
   }
@@ -127,7 +126,7 @@ class Mech {
     ctx.translate(this.x + this.width/2, this.y + this.height/2);
     ctx.scale(this.facing, 1);
     
-    if (this.hitFlash &gt; 0 &amp;&amp; this.hitFlash % 2 === 0) {
+    if (this.hitFlash > 0 && this.hitFlash % 2 === 0) {
       ctx.globalAlpha = 0.5;
     }
     
@@ -234,7 +233,7 @@ class Game {
     
     this.lastTime = 0;
     
-    document.getElementById('restartBtn').addEventListener('click', () =&gt; this.restart());
+    document.getElementById('restartBtn').addEventListener('click', () => this.restart());
   }
   
   start() {
@@ -249,7 +248,7 @@ class Game {
       this.update();
     }
     this.render();
-    requestAnimationFrame((t) =&gt; this.gameLoop(t));
+    requestAnimationFrame((t) => this.gameLoop(t));
   }
   
   update() {
@@ -258,10 +257,10 @@ class Game {
     
     this.updateHealthUI();
     
-    if (this.player1.health &lt;= 0) {
-      this.endGame('玩家2 (蓝色机甲)');
-    } else if (this.player2.health &lt;= 0) {
-      this.endGame('玩家1 (红色机甲)');
+    if (this.player1.health <= 0) {
+      this.endGame('Player 2 (Blue)');
+    } else if (this.player2.health <= 0) {
+      this.endGame('Player 1 (Red)');
     }
   }
   
@@ -271,8 +270,8 @@ class Game {
     
     document.getElementById('health1').style.width = health1 + '%';
     document.getElementById('health2').style.width = health2 + '%';
-    document.getElementById('healthText1').textContent = `${this.player1.health}/${this.player1.maxHealth}`;
-    document.getElementById('healthText2').textContent = `${this.player2.health}/${this.player2.maxHealth}`;
+    document.getElementById('healthText1').textContent = this.player1.health + '/' + this.player1.maxHealth;
+    document.getElementById('healthText2').textContent = this.player2.health + '/' + this.player2.maxHealth;
   }
   
   render() {
@@ -294,7 +293,7 @@ class Game {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     
     ctx.fillStyle = '#ffffff';
-    for (let i = 0; i &lt; 50; i++) {
+    for (let i = 0; i < 50; i++) {
       const x = (i * 73) % canvas.width;
       const y = (i * 37) % 200;
       const size = (i % 3) + 1;
@@ -314,9 +313,9 @@ class Game {
   drawBuilding(ctx, x, y, w, h) {
     ctx.fillRect(x, y, w, h);
     ctx.fillStyle = '#ffd700';
-    for (let row = 0; row &lt; Math.floor(h/30); row++) {
-      for (let col = 0; col &lt; Math.floor(w/20); col++) {
-        if (Math.random() &gt; 0.3) {
+    for (let row = 0; row < Math.floor(h/30); row++) {
+      for (let col = 0; col < Math.floor(w/20); col++) {
+        if (Math.random() > 0.3) {
           ctx.fillRect(x + 5 + col * 18, y + 10 + row * 28, 8, 12);
         }
       }
@@ -329,7 +328,7 @@ class Game {
     ctx.fillRect(0, 400, canvas.width, 80);
     
     ctx.fillStyle = '#1e1e33';
-    for (let i = 0; i &lt; canvas.width; i += 16) {
+    for (let i = 0; i < canvas.width; i += 16) {
       ctx.fillRect(i, 400, 8, 4);
     }
   }
@@ -337,7 +336,7 @@ class Game {
   endGame(winner) {
     this.gameOver = true;
     this.winner = winner;
-    document.getElementById('winnerText').textContent = `${winner} 胜利！`;
+    document.getElementById('winnerText').textContent = winner + ' Wins!';
     document.getElementById('gameOver').classList.add('active');
   }
   
@@ -358,4 +357,3 @@ class Game {
 
 const game = new Game();
 game.start();
-
