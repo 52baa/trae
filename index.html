@@ -1,0 +1,55 @@
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;像素机甲对战&lt;/title&gt;
+    &lt;link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet"&gt;
+    &lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="game-container"&gt;
+        &lt;div class="title"&gt;像素机甲对战&lt;/div&gt;
+        
+        &lt;div class="ui-top"&gt;
+            &lt;div class="health-bar-container player1"&gt;
+                &lt;div class="player-name"&gt;玩家1 (红)&lt;/div&gt;
+                &lt;div class="health-bar"&gt;
+                    &lt;div class="health-fill" id="health1"&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="health-text" id="healthText1"&gt;100/100&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div class="vs"&gt;VS&lt;/div&gt;
+            &lt;div class="health-bar-container player2"&gt;
+                &lt;div class="player-name"&gt;玩家2 (蓝)&lt;/div&gt;
+                &lt;div class="health-bar"&gt;
+                    &lt;div class="health-fill" id="health2"&gt;&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="health-text" id="healthText2"&gt;100/100&lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;canvas id="gameCanvas" width="800" height="480"&gt;&lt;/canvas&gt;
+        
+        &lt;div class="ui-bottom"&gt;
+            &lt;div class="controls-info"&gt;
+                &lt;div class="controls player1"&gt;
+                    &lt;strong&gt;玩家1:&lt;/strong&gt; W/A/S/D 移动 | J 攻击 | K 防御
+                &lt;/div&gt;
+                &lt;div class="controls player2"&gt;
+                    &lt;strong&gt;玩家2:&lt;/strong&gt; 方向键 移动 | 1 攻击 | 2 防御
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class="game-over" id="gameOver"&gt;
+            &lt;div class="winner-text" id="winnerText"&gt;&lt;/div&gt;
+            &lt;button class="restart-btn" id="restartBtn"&gt;重新开始&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;script src="game.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
